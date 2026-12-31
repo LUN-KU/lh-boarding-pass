@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>領航里登船證</title>
+<meta name="claude:search" content="領航里登船證：派對用的手機賓果遊戲。輸入名字登船後，在 5×5 的里民賓果卡上找到符合的人，請對方在格子裡手寫或打字簽名，連成一條線會亮起，25 格全部完成可兌換拍立得。米白與品牌藍配色，開場是夜航郵輪插畫。別名：人類賓果、破冰遊戲、human bingo、icebreaker。">
+<meta name="theme-color" content="#17569A">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#17569A;--deep:#123A6B;--cream:#FFFCF2;--line:#E6E3DA;--yellow:#F6E8A8;--gold:#C8962A;--ink:#3F4D60}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--cream);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.15;margin:0;color:var(--deep)}
+p{margin:0}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.main{min-height:48px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-weight:700;padding:0 26px}
+.main:disabled{background:#B9C4D0;cursor:default}
+.soft{min-height:44px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--blue);font-weight:500;padding:0 18px}
+.field{width:100%;min-height:50px;border:1.5px solid #B9C7D8;border-radius:12px;background:#fff;color:var(--deep);font-size:18px;padding:0 14px}
+
+#hero{position:relative;min-height:100vh;min-height:100svh;background:var(--blue);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:190px;padding:28px 20px 30px;text-align:center}
+#hero>svg{position:absolute;inset:0;width:100%;height:100%}
+#hero>div,#hero>form{position:relative}
+#hero img{width:104px;height:104px;border-radius:50%;display:block;margin:0 auto 14px}
+#hero h1{color:#fff;font-size:clamp(40px,11.5vw,60px)}
+#hero p{color:var(--yellow);font-weight:500;font-size:17px;margin-top:12px}
+#hero p span{display:inline-block}
+#hero form{width:100%;max-width:440px;background:var(--cream);border-radius:18px;padding:20px;text-align:left}
+#hero label{display:block;font-weight:700;color:var(--deep);margin-bottom:10px}
+.row{display:flex;gap:8px}
+.row .field{flex:1}
+.row .main{flex:none}
+
+#game{max-width:760px;margin:auto;padding:14px 6px 48px}
+.pass{display:flex;background:var(--blue);color:#fff;border-radius:18px;margin:0 8px;position:relative}
+.pass>div{padding:16px 18px}
+.who{flex:1;display:flex;align-items:center;gap:14px}
+.who img{width:60px;height:60px;border-radius:50%;flex:none}
+.who small,.stub small{display:block;font-size:13px;color:#D6E4F3}
+.who strong{display:block;font:900 23px/1.25 "Noto Serif TC","Songti TC",serif;overflow-wrap:anywhere}
+.who button{background:none;border:0;color:var(--yellow);padding:0;min-height:32px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.stub{flex:none;width:112px;text-align:center;border-left:2px dashed #7FA6CF;position:relative;display:grid;align-content:center}
+.stub::before,.stub::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:var(--cream)}
+.stub::before{top:-9px}.stub::after{bottom:-9px}
+.stub strong{font:900 32px/1.1 "Noto Serif TC",serif;color:var(--yellow)}
+.top{padding:26px 10px 14px}
+.top h2{font-size:34px;margin-bottom:8px}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.cell{position:relative;min-height:clamp(108px,28vw,136px);padding:17px 3px 4px;border:1px solid #CBD6E2;border-radius:9px;background:#fff;color:var(--deep);font-weight:500;font-size:clamp(11.5px,calc((20vw - 13px)/5),16px);line-height:1.32;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.cell i{position:absolute;top:3px;left:6px;font:500 11px/1.2 "Noto Sans TC",sans-serif;color:#66788D}
+.cell b{display:block;color:#8A6110;font-weight:700}
+.cell.free{border:3px solid var(--gold);background:#FFF9E3;padding:15px 1px 2px}
+.cell.on{background:var(--yellow);border-color:#E3CF7A}
+.cell.on.free{border-color:var(--gold)}
+.cell.on .t{opacity:.13}
+.cell.line{background:var(--blue);border-color:var(--blue);color:#fff}
+.cell.line.free{border-color:var(--gold)}
+.cell.line i,.cell.line b{color:#D6E4F3}
+.sig{position:absolute;inset:14px 2px 2px;display:grid;place-items:center;color:var(--blue);transform:rotate(-7deg)}
+.line .sig{color:var(--yellow)}
+.sig svg{width:100%;height:100%;overflow:visible}
+.name{font:700 clamp(17px,5vw,25px)/1.1 "LXGW WenKai TC","Kaiti TC",cursive;overflow-wrap:anywhere;max-height:100%}
+.ink{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.score{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 10px 0}
+.score strong{font:900 24px/1.2 "Noto Serif TC",serif;color:var(--blue)}
+#say{padding:4px 10px 0}
+.rule{margin:28px 8px 0;background:var(--yellow);border-radius:18px;padding:22px 20px;display:flex;gap:20px;align-items:center;color:var(--deep)}
+.rule svg{width:104px;flex:none;transform:rotate(-5deg)}
+.rule h3{font-size:24px;margin-bottom:8px}
+.rule p{font-weight:500}
+.rule .main{margin-top:14px}
+#done{font-weight:700;color:var(--blue);margin-top:12px}
+footer{text-align:center;padding:26px 16px 0;font-size:14px}
+footer a{color:var(--blue);display:inline-block;padding:10px}
+
+dialog{width:min(440px,calc(100vw - 24px));border:0;border-radius:20px;background:var(--cream);color:var(--ink);padding:22px 18px 18px;max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(18,58,107,.72)}
+dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
+.pad{position:relative;margin:14px 0 10px;border:1.5px dashed #8FA9C6;border-radius:14px;background:#fff;color:var(--blue);aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden}
+.pad svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad span{color:#66788D;pointer-events:none}
+.pad .name{font-size:44px;color:var(--blue);padding:10px;text-align:center}
+#typed{margin:14px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:12px}
+.acts .main{flex:1;min-width:130px}
+.bit{position:fixed;z-index:9;top:-20px;width:9px;height:15px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(700deg)}}
+@media(min-width:640px){.top{display:flex;justify-content:space-between;align-items:end;gap:24px}.top h2{white-space:nowrap}#grid{gap:6px}.rule{padding:28px 30px}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}}
+</style>
+</head>
+<body>
+
+<section id="hero">
+<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D72B8"/><stop offset="1" stop-color="#17569A"/></linearGradient></defs>
+  <circle cx="200" cy="452" r="150" fill="#F6E8A8"/>
+  <g fill="none" stroke="#F6E8A8" stroke-width="1.5" opacity=".55"><circle cx="200" cy="452" r="172"/><path d="M8 452a192 192 0 0 1 192-192"/></g>
+  <circle cx="200" cy="260" r="6" fill="#F6E8A8"/>
+  <g fill="#fff"><path d="M46 300q3 17 17 20-14 3-17 20-3-17-17-20 14-3 17-20z"/><path d="M362 268q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14z"/><path d="M352 60q2 10 10 12-8 2-10 12-2-10-10-12 8-2 10-12z"/><path d="M34 120q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8z"/></g>
+  <g>
+    <path d="M214 392h26l6-38h-26z" fill="#17569A"/><path d="M219 364h26l2-10h-26z" fill="#fff"/>
+    <path d="M168 392h26l6-38h-26z" fill="#17569A"/><path d="M173 364h26l2-10h-26z" fill="#fff"/>
+    <path d="M128 392h156l14 24H116z" fill="#fff"/>
+    <path d="M100 416h214l16 28H88z" fill="#FFFCF2"/>
+    <path d="M70 444h278l-8 12H76z" fill="#D9E5F1"/>
+    <path d="M50 456h316q-14 44-48 74H92q-32-26-42-74z" fill="#123A6B"/>
+    <path d="M50 456h316l-4 11H53z" fill="#fff"/>
+    <g fill="#17569A"><rect x="138" y="399" width="136" height="8" rx="4"/><path d="M112 424h14v11h-14zm22 0h14v11h-14zm22 0h14v11h-14zm22 0h14v11h-14zm22 0h14v11h-14zm22 0h14v11h-14zm22 0h14v11h-14zm22 0h14v11h-14zm22 0h10v11h-10z"/></g>
+    <g fill="#F6E8A8"><circle cx="98" cy="486" r="5"/><circle cx="126" cy="486" r="5"/><circle cx="154" cy="486" r="5"/><circle cx="182" cy="486" r="5"/><circle cx="210" cy="486" r="5"/><circle cx="238" cy="486" r="5"/><circle cx="266" cy="486" r="5"/><circle cx="294" cy="486" r="5"/><circle cx="322" cy="486" r="5"/></g>
+    <path d="M70 444V402M340 444v-46" stroke="#123A6B" stroke-width="2.5"/><path d="M340 398l22 7-22 8z" fill="#fff"/>
+    <path d="M70 402Q120 398 128 392M284 392q30 10 56 6" fill="none" stroke="#123A6B" stroke-width="1.2"/>
+  </g>
+  <path d="M-200 520q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V900H-200z" fill="url(#sea)"/>
+  <path d="M-220 556q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V900H-220z" fill="#1B5FA8"/>
+  <path d="M-210 600q35-18 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0V900H-210z" fill="#17569A"/>
+</svg>
+<div><img src="logo.jpg" alt="領航里 LOGO"><h1>領航里登船證</h1><p><span>這班船不賣單程票，</span><span>2027 繼續一起出發</span></p></div>
+<form id="board">
+  <label for="me">里民哩齁，今天可以怎麼稱呼你?</label>
+  <div class="row"><input class="field" id="me" maxlength="12" required autocomplete="nickname" placeholder="輸入你的名字"><button class="main">登船</button></div>
+</form>
+</section>
+
+<main id="game" hidden>
+  <header class="pass">
+    <div class="who"><img src="logo.jpg" alt="領航里 LOGO"><div><small>領航里登船證</small><strong id="who"></strong><button id="rename">修改名字</button></div></div>
+    <div class="stub"><small>已簽名</small><strong id="count">0</strong><small>共 25 格</small></div>
+  </header>
+  <div class="top"><h2>里民賓果卡</h2><p>每個問題認識一位里民，看誰先連成一條線！<br>找到符合的人，點一下格子，簽上自己的名字。</p></div>
+  <div id="grid"></div>
+  <div class="score"><strong id="lines"></strong><small id="saved">進度會自動保存在這支手機</small></div>
+  <p id="say" role="status"></p>
+  <section class="rule">
+    <svg viewBox="0 0 104 124" aria-hidden="true"><path d="M5 6h98v117H5z" fill="#C9B565"/><path d="M1 1h98v117H1z" fill="#fff"/><path d="M9 9h82v78H9z" fill="#17569A"/><circle cx="50" cy="52" r="22" fill="#F6E8A8"/><path d="M24 62h54l-9 14H33z" fill="#fff"/><path d="M36 52h29l5 10H31z" fill="#FFFCF2"/><path d="M45 42h9v10h-9z" fill="#123A6B"/><path d="M9 75q10-6 20 0t20 0 20 0 22 0v12H9z" fill="#2D72B8"/><path d="M76 16q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8z" fill="#fff"/></svg>
+    <div><h3>任務規則</h3><p>整晚有效！<br>25格全部完成即可兌換拍立得 1 張！<br>（每人限兌換一次）</p><button class="main" id="redeem" hidden>兌換拍立得</button><p id="done" hidden></p></div>
+  </section>
+  <footer><a href="https://www.instagram.com/l.h_commons/" target="_blank" rel="noopener">@l.h_commons</a></footer>
+</main>
+
+<dialog id="sign" aria-labelledby="q">
+  <h3 id="q"></h3>
+  <div id="write">
+    <p id="hint"></p>
+    <div class="pad" id="pad"><span id="ph">用手指在這裡簽名</span><svg id="ink" viewBox="0 0 300 200" role="img" aria-label="手寫簽名區"></svg></div>
+    <input class="field" id="typed" maxlength="8" placeholder="輸入名字" aria-label="輸入名字" autocomplete="off" hidden>
+    <div class="row"><button class="soft" id="wipe">清除重寫</button><button class="soft" id="mode">改用打字</button></div>
+  </div>
+  <div id="view"><div class="pad" id="seen"></div></div>
+  <div class="acts"><button class="soft" id="close">關閉</button><button class="soft" id="erase">擦掉重簽</button><button class="main" id="ok">簽好了</button></div>
+</dialog>
+
+<dialog id="give" aria-labelledby="gt">
+  <h3 id="gt">兌換拍立得 1 張</h3>
+  <p>請把手機交給工作人員，由工作人員按下確認。確認後就不能再改，每人限兌換一次。</p>
+  <div class="acts"><button class="soft" id="later">先不要</button><button class="main" id="confirm">工作人員確認兌換</button></div>
+</dialog>
+
+<script>
+{
+const Q=["幫新朋友拍一張美照／帥照（對方點頭才過關）","第一次參加里民活動","2026 有出國玩（秀一張照片）","有養寵物","找一個人比愛心拍合照",
+"推薦一間你的口袋愛店","2026 去過露營","有駕照","喜歡唱歌（推薦你的 KTV 必點歌）","2026 有看過演唱會",
+"喜歡喝酒（微醺派）","看過最感動的電影/劇","找一位新朋友，交換彼此的綽號","曾經獨自旅行過","2026 追過一部超推的劇/動漫",
+"2027 目標是暴富/存錢","有在經營自媒體/IG 超過 1 千粉","2026 做過一件覺得自己超棒的事","會打牌（麻將/德撲）","拍限時動態標記 @領航里",
+"找新朋友猜拳（三戰兩勝），贏的人才能簽名","喜歡運動（或有重訓）","曾經熬夜超過 24 小時沒睡","2027 目標是脫單/戀愛","分享 2026 最荒謬或最開心的一件事"];
+const LINES=[];
+for(let r=0;r<5;r++){LINES.push([0,1,2,3,4].map(c=>r*5+c),[0,1,2,3,4].map(c=>c*5+r))}
+LINES.push([0,6,12,18,24],[4,8,12,16,20]);
+
+const KEY='lh-boarding-2027',$=id=>document.getElementById(id);
+let S={name:'',signs:{},redeemed:null},cur=0,strokes=[],typing=false,drawing=null;
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$('saved').textContent='此瀏覽器無法保存進度，請勿關閉頁面'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const path=p=>{
+  if(p.length<2)return `M${p[0]}l.1 0`;
+  let d=`M${p[0]}`;
+  for(let i=1;i<p.length-1;i++)d+=`Q${p[i]} ${(p[i][0]+p[i+1][0])/2} ${(p[i][1]+p[i+1][1])/2}`;
+  return d+`L${p[p.length-1]}`;
+};
+const inkSvg=(st,crop)=>{
+  let box='0 0 300 200',w=6;
+  if(crop){
+    const xs=st.flat().map(p=>p[0]),ys=st.flat().map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
+    const W=Math.max(60,Math.max(...xs)-x),H=Math.max(60,Math.max(...ys)-y);
+    box=`${x-8} ${y-8} ${W+16} ${H+16}`;w=Math.max(6,Math.max(W,H)/18);
+  }
+  return `<svg viewBox="${box}">${st.map(p=>`<path class="ink" stroke-width="${w}" d="${path(p)}"/>`).join('')}</svg>`;
+};
+const mark=(s,crop)=>s.ink?inkSvg(s.ink,crop):`<span class="name">${esc(s.text)}</span>`;
+const full=()=>Object.keys(S.signs).length===25;
+const made=()=>LINES.filter(l=>l.every(i=>S.signs[i]));
+
+function draw(){
+  $('hero').hidden=!!S.name;$('game').hidden=!S.name;
+  $('who').textContent=S.name;
+  const won=made(),lit=new Set(won.flat()),n=Object.keys(S.signs).length;
+  $('grid').innerHTML=Q.map((q,i)=>{
+    const s=S.signs[i],free=i===12;
+    return `<button class="cell${free?' free':''}${s?' on':''}${lit.has(i)?' line':''}" data-i="${i}" aria-label="第 ${i+1} 格，${free?'中間自由格，':''}${esc(q)}，${s?'已簽名':'未簽名'}"><i>${i+1}</i><span class="t">${free?'<b>★</b><b>中間自由格</b>':''}${esc(q).replace('@領航里','<span style="white-space:nowrap">@領航里</span>')}</span>${s?`<span class="sig">${mark(s,true)}</span>`:''}</button>`;
+  }).join('');
+  $('count').textContent=n;
+  $('lines').textContent=`${won.length} 條連線`;
+  $('say').textContent=n===25?'25 格全部完成！':n?`還差 ${25-n} 格就能兌換拍立得。`:'';
+  $('redeem').hidden=!full()||!!S.redeemed;
+  $('done').hidden=!S.redeemed;
+  if(S.redeemed)$('done').textContent=`已兌換拍立得（${S.redeemed}）`;
+}
+function party(){
+  const c=['#F6E8A8','#17569A','#C8962A','#7FB0E0'];
+  for(let i=0;i<60;i++){
+    const b=document.createElement('span');b.className='bit';
+    b.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};--x:${Math.random()*120-60}px;animation-delay:${Math.random()*.7}s`;
+    b.onanimationend=()=>b.remove();document.body.append(b);
+  }
+}
+function pad(){
+  $('ink').innerHTML=inkSvg(strokes).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  $('ph').hidden=strokes.length>0;
+  $('ok').disabled=typing?!$('typed').value.trim():!strokes.length;
+}
+function setMode(t){
+  typing=t;$('pad').hidden=t;$('typed').hidden=!t;$('wipe').hidden=t;
+  $('mode').textContent=t?'改用手寫':'改用打字';pad();
+}
+function open(i){
+  cur=i;strokes=[];$('typed').value='';
+  const s=S.signs[i];
+  $('q').textContent=Q[i];
+  $('hint').textContent=i===12?'★ 中間自由格 ★ 交換完綽號，請對方簽上名字。':'把手機交給對方，請對方簽上名字。';
+  $('write').hidden=!!s;$('view').hidden=!s;$('ok').hidden=!!s;$('erase').hidden=!s||!!S.redeemed;
+  if(s)$('seen').innerHTML=mark(s);
+  setMode(false);
+  if(!$('sign').open)$('sign').showModal();
+}
+
+$('board').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('me').value.trim();if(!n)return;
+  S.name=n;$('me').blur();save();draw();scrollTo(0,0);
+};
+$('rename').onclick=()=>{$('me').value=S.name;$('hero').hidden=false;$('game').hidden=true;scrollTo(0,0);$('me').focus()};
+$('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)open(+c.dataset.i)};
+
+const pt=e=>{const r=$('ink').getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*300),Math.round((e.clientY-r.top)/r.height*200)]};
+$('ink').onpointerdown=e=>{if(drawing!==null)return;e.preventDefault();drawing=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch{}strokes.push([pt(e)]);pad()};
+$('ink').onpointermove=e=>{
+  if(drawing!==e.pointerId)return;
+  const l=strokes[strokes.length-1],p=pt(e),q=l[l.length-1];
+  if(Math.hypot(p[0]-q[0],p[1]-q[1])>2){l.push(p);pad()}
+};
+$('ink').onpointerup=$('ink').onpointercancel=e=>{if(drawing===e.pointerId)drawing=null};
+$('typed').oninput=pad;
+$('typed').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!$('ok').disabled)$('ok').click()};
+$('wipe').onclick=()=>{strokes=[];pad()};
+$('mode').onclick=()=>{setMode(!typing);if(typing)$('typed').focus()};
+$('close').onclick=()=>$('sign').close();
+$('sign').onclose=()=>{drawing=null};
+$('erase').onclick=()=>{delete S.signs[cur];save();draw();open(cur)};
+$('ok').onclick=()=>{
+  const before=made().length;
+  S.signs[cur]=typing?{text:$('typed').value.trim()}:{ink:strokes};
+  save();$('sign').close();draw();
+  const now=made().length;
+  if(full()){$('say').textContent='25 格全部完成！快去兌換拍立得！';party();$('redeem').scrollIntoView({block:'center'})}
+  else if(now>before){$('say').textContent=`連成一條線了！目前 ${now} 條連線。`;party()}
+};
+$('redeem').onclick=()=>$('give').showModal();
+$('later').onclick=()=>$('give').close();
+$('confirm').onclick=()=>{
+  const d=new Date(),z=n=>String(n).padStart(2,'0');
+  S.redeemed=`${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  save();$('give').close();draw();
+};
+draw();
+}
+</script>
+</body>
+</html>
