@@ -382,7 +382,7 @@ $('confirm').onclick=()=>{
 };
 draw();
 
-const API='';
+const API='https://script.google.com/macros/s/AKfycbxul7lRW-qnsX9sgmzjHczAuCHxc_4vJ5TLovYvzDI3haPXimbxGZlhw-nEMBFwmM56/exec';
 const SLOT={s1:['第一梯次','跨年倒數＋煙火','23:40–00:20'],s2:['第二梯次','跨完年吹風＋拍照','00:20–01:00']};
 let D={cap:20,list:null,me:null},slot='',group=0,busy=false,near=false,dev='';
 try{dev=localStorage.getItem('lh-boarding-device')||''}catch{}
@@ -404,7 +404,7 @@ function deck(){
   $('lock').disabled=busy||!D.list;$('lock').textContent=busy?'鎖定中…':'確認鎖定';
 }
 async function ask(q){
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);
   try{
     const r=await(await fetch(API,{method:'POST',body:JSON.stringify({d:dev,...q}),signal:c.signal})).json();
     if(r.list){D=r;$('net').textContent=''}
@@ -424,7 +424,7 @@ $('book').onsubmit=async e=>{
   $('bad').textContent=bad;if(bad)return;
   busy=true;deck();
   let r;
-  try{r=await ask({a:'lock',n:S.name,g:group,s:slot,c})}catch{r={error:'網路連線異常，請稍後再試一次'}}
+  try{for(let i=0;i<3;i++){r=await ask({a:'lock',n:S.name,g:group,s:slot,c});if(r.ok||r.list)break}}catch{r={error:'網路連線異常，請稍後再試一次'}}
   busy=false;deck();
   if(D.me){$('code').value='';toast('甲板時段鎖定完成');party();$('deck').scrollIntoView()}
   else $('bad').textContent=r.error||'沒有成功，請再試一次';
