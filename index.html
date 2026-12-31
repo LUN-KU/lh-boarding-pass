@@ -93,6 +93,21 @@ footer a{color:var(--blue);display:inline-block;padding:10px}
 #quiz .main{width:100%;margin-top:14px}
 #quiz .st{margin-top:12px}
 #qbad{color:#B3372B;font-weight:700}
+#join{padding:36px 16px 44px;text-align:center}
+#join>*{max-width:560px;margin-inline:auto}
+#join img{width:84px;height:84px;border-radius:50%;display:block;margin-bottom:10px}
+#join h2{font-size:34px;margin-bottom:8px}
+#join a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none}
+#join .main{margin-top:20px;min-height:54px;padding:8px 16px}
+#join .ig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#join .soft{min-height:58px;font-weight:700;border-color:#B9C7D8}
+#join small{font-weight:400;font-size:13px}
+#join h3{font-size:22px;margin-top:34px;margin-bottom:12px}
+#join ul{list-style:none;padding:0;margin-block:0;display:grid;gap:8px}
+#join li{display:flex;align-items:center;border:1px solid #CBD6E2;border-radius:12px;background:#fff;overflow:hidden;text-align:left;color:var(--deep);min-height:50px}
+#join li b{flex:none;width:92px;align-self:stretch;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:15px}
+#join li span{flex:1;padding:6px 10px;font-weight:700;line-height:1.35}
+#join time{flex:none;padding-right:12px;font-size:14px;font-variant-numeric:tabular-nums}
 #crew{scroll-margin-top:12px;margin:22px 8px 30px}
 #word{margin-top:12px;border-radius:18px;background:var(--blue);color:#fff;text-align:center;padding:22px 16px}
 #word small{display:block;font-size:15px;color:#D6E4F3}
@@ -290,7 +305,25 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
     <button class="main" id="pick"></button>
     <div class="row"><button class="soft" id="copy">複製此題</button><button class="soft" id="mix">重新洗牌</button></div>
   </section>
-  <footer><a href="https://www.instagram.com/l.h_commons/" target="_blank" rel="noopener">@l.h_commons</a></footer>
+  <section id="join">
+    <img src="logo.jpg" alt="領航里 LOGO">
+    <h2>歡迎加入領航里</h2>
+    <p>深度交流 × 輕鬆社交 × 打造理想生活圈</p>
+    <a class="main" href="https://line.me/ti/g2/nPVuf9O1Vm3-_3TBHYU7pVhqafj8CuCH1Qlzdg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">加入 LINE 社群「領航里里民活動」</a>
+    <div class="ig"><a class="soft" href="https://www.instagram.com/l.h_commons" target="_blank" rel="noopener">領航里 IG<small>@l.h_commons</small></a><a class="soft" href="https://www.instagram.com/ych65" target="_blank" rel="noopener">里長 IG<small>@ych65</small></a></div>
+    <h3>1 月里民活動表</h3>
+    <ul>
+      <li><b>1/07（四）</b><span>交流讀書會</span><time>19:00–22:00</time></li>
+      <li><b>1/08（五）</b><span style="word-break:keep-all">里民女子社團<wbr>說明會</span><time>19:00–22:00</time></li>
+      <li><b>1/14（四）</b><span>女子社課－桌遊</span><time>19:00–22:00</time></li>
+      <li><b>1/21（四）</b><span>學習讀書會</span><time>19:00–22:00</time></li>
+      <li><b>1/22（五）</b><span>桌遊</span><time>19:00–22:00</time></li>
+      <li><b>1/23（六）</b><span>紫微初學工作坊</span><time>14:00–17:00</time></li>
+      <li><b>1/24（日）</b><span style="word-break:keep-all">女生限定｜<wbr>夢想顯化版</span><time>18:00–21:00</time></li>
+      <li><b>1/28（四）</b><span>女子社課－水彩</span><time>19:00–22:00</time></li>
+      <li><b>1/29（五）</b><span>素來有緣</span><time>19:00–22:00</time></li>
+    </ul>
+  </section>
 </main>
 
 <div id="toast" role="status"></div>
