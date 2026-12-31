@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>領航里登船證</title>
-<meta name="claude:search" content="領航里登船證：派對用的手機賓果遊戲。輸入名字登船後，在 5×5 的里民賓果卡上找到符合的人，請對方在格子裡手寫或打字簽名，連成一條線會亮起，25 格全部完成可兌換拍立得。米白與品牌藍配色，開場是夜航郵輪插畫。別名：人類賓果、破冰遊戲、human bingo、icebreaker。">
+<meta name="claude:search" content="領航里登船證：派對用的手機賓果遊戲。輸入名字登船後，在 5×5 的里民賓果卡上找到符合的人，請對方在格子裡手寫或打字簽名，連成一條線會亮起，25 格全部完成可兌換拍立得。下方還有深度交流抽牌機，100 題分五類，點牌翻面抽話題。米白與品牌藍配色，開場是夜航郵輪插畫。別名：人類賓果、破冰遊戲、human bingo、icebreaker。">
 <meta name="theme-color" content="#17569A">
 <link rel="icon" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
@@ -36,7 +36,9 @@ button{cursor:pointer;touch-action:manipulation}
 .row .field{flex:1}
 .row .main{flex:none}
 
-#game{max-width:760px;margin:auto;padding:14px 6px 48px}
+.wrap{max-width:760px;margin:auto;padding:14px 6px 40px}
+.jump{display:flex;gap:8px;padding:12px 8px 0}
+.jump a{flex:1;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;text-decoration:none}
 .pass{display:flex;background:var(--blue);color:#fff;border-radius:18px;margin:0 8px;position:relative}
 .pass>div{padding:16px 18px}
 .who{flex:1;display:flex;align-items:center;gap:14px}
@@ -75,8 +77,41 @@ button{cursor:pointer;touch-action:manipulation}
 .rule p{font-weight:500}
 .rule .main{margin-top:14px}
 #done{font-weight:700;color:var(--blue);margin-top:12px}
-footer{text-align:center;padding:26px 16px 0;font-size:14px}
+footer{text-align:center;padding:18px 16px 28px;font-size:14px}
 footer a{color:var(--blue);display:inline-block;padding:10px}
+
+#talk{background:var(--blue);color:#fff;padding:32px 16px 48px;text-align:center}
+#talk>*{max-width:440px;margin-inline:auto}
+#talk h2{color:#fff;font-size:clamp(31px,8.4vw,38px)}
+#talk>p{color:var(--yellow);font-weight:500;margin-top:10px}
+#cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+#cats button{min-height:44px;border:1px solid #7FA6CF;border-radius:99px;background:none;color:#fff;font-size:14px;font-weight:500;padding:0 14px}
+#cats button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--deep);font-weight:700}
+#left{font-size:14px;color:#D6E4F3;margin-top:12px}
+#card{display:block;width:100%;max-width:360px;height:clamp(330px,47vh,410px);margin-top:12px;padding:0;border:0;background:none;perspective:1400px;color:var(--deep)}
+#card:focus-visible{outline-color:var(--yellow);border-radius:24px}
+.turn{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,1,.36,1)}
+.up .turn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;padding:26px 24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face::before{content:"";position:absolute;inset:10px;border:1.5px solid;border-radius:16px;opacity:.35;pointer-events:none}
+.back{background:var(--yellow)}
+.front{background:var(--cream);transform:rotateY(180deg)}
+.back img{width:150px;height:150px;border-radius:50%}
+.back strong{font:900 28px/1.2 "Noto Serif TC","Songti TC",serif}
+.back span{font-size:14px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+#no{font:900 22px/1 "Noto Serif TC",serif;color:var(--blue)}
+#tag{background:var(--yellow);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:500}
+#ask{font-size:22px;font-weight:700;line-height:1.55;padding:0 4px}
+#ask.long{font-size:19px}
+.tip{font-size:13px;color:var(--ink);border-top:1px solid var(--line);padding-top:12px;width:100%}
+#pick{width:100%;background:var(--yellow);color:var(--deep);margin-top:20px;min-height:54px;font-size:17px}
+#talk .row{margin-top:10px}
+#talk .row button{flex:1}
+#talk .soft:disabled{opacity:.5;cursor:default}
+#talk :focus-visible{outline-color:#fff}
+#toast{position:fixed;z-index:8;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:99px;padding:10px 20px;font-size:15px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
+#toast.show{opacity:1}
 
 dialog{width:min(440px,calc(100vw - 24px));border:0;border-radius:20px;background:var(--cream);color:var(--ink);padding:22px 18px 18px;max-height:calc(100dvh - 24px);overflow:auto}
 dialog::backdrop{background:rgba(18,58,107,.72)}
@@ -92,7 +127,7 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(700deg)}}
 @media(min-width:640px){.top{display:flex;justify-content:space-between;align-items:end;gap:24px}.top h2{white-space:nowrap}#grid{gap:6px}.rule{padding:28px 30px}}
 @media(max-height:600px) and (min-width:600px){#hero{padding:14px 20px 16px}#hero img{width:60px;height:60px;margin-bottom:6px}#hero h1{font-size:36px}#hero p{margin-top:4px}#hero>svg{flex-basis:130px;min-height:130px;margin-top:6px}#hero form{padding:14px 18px}}
-@media(prefers-reduced-motion:reduce){.bit{display:none}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}.turn,#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -127,11 +162,13 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
 </section>
 
 <main id="game" hidden>
+<div class="wrap">
   <header class="pass">
     <div class="who"><img src="logo.jpg" alt="領航里 LOGO"><div><small>領航里登船證</small><strong id="who"></strong><button id="rename">修改名字</button></div></div>
     <div class="stub"><small>已簽名</small><strong id="count">0</strong><small>共 25 格</small></div>
   </header>
-  <div class="top"><h2>里民賓果卡</h2><p>每個問題認識一位里民，看誰先連成一條線！<br>找到符合的人，點一下格子，簽上自己的名字。</p></div>
+  <nav class="jump"><a href="#bingo">里民賓果卡</a><a href="#talk">深度交流抽牌機</a></nav>
+  <div class="top" id="bingo"><h2>里民賓果卡</h2><p>每個問題認識一位里民，看誰先連成一條線！<br>找到符合的人，點一下格子，簽上自己的名字。</p></div>
   <div id="grid"></div>
   <div class="score"><strong id="lines"></strong><small id="saved">進度會自動保存在這支手機</small></div>
   <p id="say" role="status"></p>
@@ -139,8 +176,23 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
     <svg viewBox="0 0 104 124" aria-hidden="true"><path d="M5 6h98v117H5z" fill="#C9B565"/><path d="M1 1h98v117H1z" fill="#fff"/><path d="M9 9h82v78H9z" fill="#17569A"/><circle cx="50" cy="52" r="22" fill="#F6E8A8"/><path d="M24 62h54l-9 14H33z" fill="#fff"/><path d="M36 52h29l5 10H31z" fill="#FFFCF2"/><path d="M45 42h9v10h-9z" fill="#123A6B"/><path d="M9 75q10-6 20 0t20 0 20 0 22 0v12H9z" fill="#2D72B8"/><path d="M76 16q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8z" fill="#fff"/></svg>
     <div><h3>任務規則</h3><p>整晚有效！<br>25格全部完成即可兌換拍立得 1 張！<br>（每人限兌換一次）</p><button class="main" id="redeem" hidden>兌換拍立得</button><p id="done" hidden></p></div>
   </section>
+</div>
+  <section id="talk">
+    <h2>深度交流抽牌機</h2>
+    <p>這班船不賣單程票，2027 也要一起玩</p>
+    <div id="cats" role="group" aria-label="選擇話題分類"></div>
+    <div id="left" role="status"></div>
+    <button id="card"><span class="turn">
+      <span class="face back"><span>2026 → 2027</span><img src="logo.jpg" alt=""><strong>領航里登船證</strong><span>點擊牌面，抽取今晚話題</span></span>
+      <span class="face front"><span class="meta"><span id="no"></span><span id="tag"></span></span><span id="ask"></span><span class="tip">每人 1 分鐘輪流答，也可以指定在場 1 個人答！</span></span>
+    </span></button>
+    <button class="main" id="pick"></button>
+    <div class="row"><button class="soft" id="copy">複製此題</button><button class="soft" id="mix">重新洗牌</button></div>
+  </section>
   <footer><a href="https://www.instagram.com/l.h_commons/" target="_blank" rel="noopener">@l.h_commons</a></footer>
 </main>
+
+<div id="toast" role="status"></div>
 
 <dialog id="sign" aria-labelledby="q">
   <h3 id="q"></h3>
@@ -172,7 +224,7 @@ for(let r=0;r<5;r++){LINES.push([0,1,2,3,4].map(c=>r*5+c),[0,1,2,3,4].map(c=>c*5
 LINES.push([0,6,12,18,24],[4,8,12,16,20]);
 
 const KEY='lh-boarding-2027',$=id=>document.getElementById(id);
-let S={name:'',signs:{},redeemed:null},cur=0,strokes=[],typing=false,drawing=null;
+let S={name:'',signs:{},redeemed:null,drawn:[],card:null,cat:0},cur=0,strokes=[],typing=false,drawing=null;
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$('saved').textContent='此瀏覽器無法保存進度，請勿關閉頁面'}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -277,6 +329,167 @@ $('confirm').onclick=()=>{
   save();$('give').close();draw();
 };
 draw();
+
+const CATS=[['全部隨機'],['輕鬆破冰','輕鬆破冰・反差日常'],['回顧成長','2026 回顧・成長突破'],['人際感情','人際・感情與曖昧'],['職場金錢','職場・金錢與選擇'],['深夜哲學','腦洞大開・深夜哲學']];
+const ICON=['🎲','🔥','✨','💗','🚀','🔮'];
+const TALK=[
+[1,1,"今年做了什麼覺得很突破的挑戰？"],
+[2,1,"如果要用三個關鍵字總結你的 2026，你會選哪三個？"],
+[3,1,"2026 年你最常說的一句口頭禪是什麼？"],
+[4,1,"今年去過最難忘的一個地方或一場旅行是什麼？"],
+[5,1,"今年吃過最讓人驚豔、想再回訪的一頓飯是什麼？"],
+[6,1,"今年買過最值得、完全不後悔的一樣東西（或體驗）是什麼？"],
+[7,1,"2026 年你花最多時間投入的一件事情是什麼？"],
+[8,1,"今年有哪一部電影、影集、書或 Podcast，深深影響了你的想法？"],
+[9,1,"今年讓你「笑到快缺氧」的一個瞬間是什麼？"],
+[10,1,"如果可以把 2026 的某一天無限重播，你會選哪一天？"],
+[51,1,"你身上有沒有一個「大家都不知道，但其實很怪」的小習慣或怪癖？"],
+[52,1,"你做過最「社死（社會性死亡）」但現在想起來覺得超好笑的一件事是什麼？"],
+[53,1,"小時候曾經深信不疑，長大後才發現根本不是這樣的事情是什麼？"],
+[54,1,"你最容易被哪種「無意義的小事」瞬間激怒或破防？"],
+[55,1,"你的手機裡最常打開、或螢幕使用時間最長的 App 是哪一個？"],
+[56,1,"你有沒有什麼「別人覺得很無聊，但你可以自己玩一整天」的興趣？"],
+[57,1,"如果要拍一部關於你的電影，你希望誰來演你？這部片會是喜劇、劇情片還是懸疑片？"],
+[58,1,"你人生中最「莫名其妙就成功了」的一件事是什麼？"],
+[59,1,"曾經有人給過你什麼「聽起來超荒謬、但意外有用」的建議？"],
+[60,1,"在大家眼裡你可能是哪一種人，但其實你內心完全相反？"],
+[11,2,"2026 年你成功戒掉、或終於放下的一件人事物是什麼？"],
+[12,2,"今年有沒有做過一個「當下很害怕，但做完覺得超值得」的決定？"],
+[13,2,"今年哪一個瞬間，讓你突然覺得「哇，我好像真的長大了／進步了」？"],
+[14,2,"2026 年你學到最受用的一個人生小道理是什麼？"],
+[15,2,"今年最讓你感到挫敗或低潮的時刻是什麼？後來怎麼走過來的？"],
+[16,2,"如果能穿越回 2026 年初，你最想拍拍自己的肩膀說什麼？"],
+[17,2,"2026 年你原本以為自己辦不到，結果卻意外完成的事是什麼？"],
+[18,2,"今年你在哪個時刻，覺得自己「被深深接住」或「被好好理解」？"],
+[19,2,"今年有什麼事情是「其實我很想做，但還沒跨出第一步」的？"],
+[20,2,"如果 2026 年有一件「小遺憾」，你會怎麼看待它？"],
+[61,2,"在忙碌或疲憊的一天裡，什麼事情能「一秒幫你回血」？"],
+[62,2,"如果明天突然多出一個完全沒事、也不准工作的假日，你會怎麼安排？"],
+[63,2,"你心目中「最完美的早餐」或「最療癒的宵夜」是什麼？"],
+[64,2,"你是一個喜歡把行程排滿滿的人，還是喜歡留白、隨性走的人？"],
+[65,2,"最近一次讓你覺得「活著真好！」的微小瞬間是什麼？"],
+[66,2,"你喜歡哪一種天氣或季節？它對你來說有什麼特別的回憶？"],
+[67,2,"你的房間或包包裡，有沒有一樣「絕對不能沒有」的小廢物或幸運物？"],
+[68,2,"你是那種會為了「一個風景／一家店」特地跑去外縣市的人嗎？"],
+[69,2,"如果現在要幫你的 2026 挑一個「代表色」和「代表味道」，會是什麼？"],
+[70,2,"讓你重新愛上生活的一個小儀式感是什麼？"],
+[21,3,"2026 年你最想好好說一聲「謝謝你」的人是誰？為什麼？"],
+[22,3,"今年有沒有認識一個「讓你覺得世界真大／很有趣」的新朋友？"],
+[23,3,"你覺得自己今年在「給別人情緒價值」還是「照顧好自己」比較多？"],
+[24,3,"隨著年紀增長，你覺得自己交朋友的標準有什麼改變？"],
+[25,3,"什麼樣的小細節或特質，會讓你瞬間對一個人產生好感？"],
+[26,3,"在你最累、能量最低的時候，通常需要別人怎麼陪你？（安靜陪著／給建議／一起罵／揪出去玩）"],
+[27,3,"你覺得「理想的生活狀態」對現在的你來說長什麼樣子？"],
+[28,3,"工作／事業、愛情、友情、自由、健康，目前在你心裡的排序是什麼？"],
+[29,3,"你有沒有什麼「絕對不妥協的人生底線或原則」？"],
+[30,3,"如果今天不用考慮錢跟別人的眼光，你最想過什麼樣的日子？"],
+[71,3,"在一段關係（友情或愛情）裡，你覺得最加分的「微小小動作」是什麼？"],
+[72,3,"你屬於「越挫越勇、直球對決型」，還是「默默觀察、日久生情型」？"],
+[73,3,"隨著年紀增長，你覺得「喜歡」跟「適合」這兩件事，哪一個對你越來越重要？"],
+[74,3,"你會因為對方做了什麼事情，而「一秒下頭（瞬間冷掉）」？"],
+[75,3,"你覺得自己在感情裡比較像貓還是狗？為什麼？"],
+[76,3,"在你的生命裡，曾經有人對你說過哪一句話，讓你一直記到現在？"],
+[77,3,"你覺得兩個人能長久相處（不論是朋友還是伴侶），最關鍵的一個因素是什麼？"],
+[78,3,"你會希望另一半或好朋友跟你「性格互補」，還是「頻率一模一樣」？"],
+[79,3,"當你跟很在乎的人意見不合時，你通常會怎麼處理？"],
+[80,3,"2027 年，你最希望自己能以什麼樣的狀態去愛人、也被愛？"],
+[31,4,"你希望 2027 年的自己，是一個什麼樣子的人？"],
+[32,4,"2027 年你最想解鎖的一個「人生清單（Bucket List）」是什麼？"],
+[33,4,"2027 年你有沒有一個「光想就覺得很興奮」的小計畫？"],
+[34,4,"明年你想多花一點時間在誰身上，或哪一件事情上？"],
+[35,4,"2027 年你最想養成的 1 個微小但好的習慣是什麼？"],
+[36,4,"如果 2027 年只能達成一個大目標，你最希望是什麼？"],
+[37,4,"明年你想去哪個國家或城市旅行？為什麼？"],
+[38,4,"2027 年你想戒掉的一個壞習慣或內耗想法是什麼？"],
+[39,4,"如果給 2027 年的自己下一個「年度主題字」，你會選哪個字？"],
+[40,4,"明年你最期待在生活裡遇到什麼樣的新驚喜？"],
+[81,4,"如果撇除薪水不談，你最想體驗看看哪一種「跟現在完全不同」的職業？"],
+[82,4,"2026 年在工作或事業上，你學到最重要的一堂課是什麼？"],
+[83,4,"你覺得「賺錢」對現在的你來說，最重要的是帶來「安全感」、「自由」，還是「成就感」？"],
+[84,4,"你是一個容易「花錢買快樂」的人，還是「存起來比較安心」的人？"],
+[85,4,"如果突然中了樂透 1 億元，明天早上的第一件事你會做什麼？"],
+[86,4,"你曾經做過哪一個「當下覺得很衝動，但現在覺得超對」的選擇？"],
+[87,4,"在你的認知裡，「成功」這兩個字對你自己的定義是什麼？"],
+[88,4,"如果要放棄目前擁有的其中一樣東西來換取雙倍的時間，你會願意交換嗎？"],
+[89,4,"你在面對「兩條路不知道怎麼選」的時候，通常是靠理性分析還是靠直覺？"],
+[90,4,"2026 年有沒有哪一個時刻，讓你開始重新思考自己未來想過什麼生活？"],
+[41,5,"你覺得你給人的「第一印象」和「熟了之後的反差」最大是什麼？"],
+[42,5,"如果你的 2026 是一首歌，你會選哪一首當主題曲？"],
+[43,5,"你做過最「說走就走」或最瘋狂的一件事是什麼？"],
+[44,5,"你相信緣分／吸引力法則嗎？有沒有遇過什麼很神奇的巧合？"],
+[45,5,"如果能擁有一種超能力，只用在日常生活中，你最想要哪一種？"],
+[46,5,"關於「變老」，你目前最期待的是什麼？最擔心的是什麼？"],
+[47,5,"什麼事情會讓你「一秒忘記時間」，完全進入心流狀態？"],
+[48,5,"今天晚上在這艘船上，到目前為止你最喜歡的一個片刻是什麼？"],
+[49,5,"你覺得 2026 年的你，和五年前的你相比，最大的改變是什麼？"],
+[50,5,"對現在剛認識的新朋友，你想送對方一句什麼樣的 2027 祝福？"],
+[91,5,"如果可以跟「五年前的自己」吃一頓飯，你最想點什麼給他吃、跟他說什麼？"],
+[92,5,"如果可以搭時光機去「十年後的今天」待 10 分鐘，你最想確認的一件事是什麼？"],
+[93,5,"如果人生是一場遊戲，你覺得自己目前的「最強天賦技能」點在哪裡？"],
+[94,5,"如果能一鍵刪除你大腦裡「某一段記憶」，你會想刪掉嗎？為什麼？"],
+[95,5,"你覺得人類這輩子最該學會的「一個核心能力」是什麼？（例如：拒絕別人、獨處、放下）"],
+[96,5,"如果你開了一間「深夜食堂」或「心靈酒吧」，你最想服務什麼樣的客人？"],
+[97,5,"在你的人生裡，目前最想感謝「哪一次的失敗或繞遠路」？"],
+[98,5,"你覺得「運氣」是可以靠自己製造的嗎？你有什麼開運小撇步？"],
+[99,5,"如果今晚之後，你只能帶走「一種感覺」進入 2027，你會選什麼？"],
+[100,5,"最後一題：坐在你對面／旁邊的這位新朋友，聊完到現在，你覺得他是一個什麼樣的人？（送給對方一個真心話讚美！）"]
+];
+let flipping=false,timer=0;
+const pool=()=>TALK.filter(t=>!S.cat||t[1]===S.cat);
+const rest=()=>pool().filter(t=>!S.drawn.includes(t[0]));
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2200)};
+const num=t=>'#'+String(t[0]).padStart(2,'0');
+const now=()=>TALK.find(t=>t[0]===S.card);
+function talk(){
+  const t=now(),n=rest().length;
+  $('cats').innerHTML=CATS.map((c,i)=>`<button data-c="${i}" aria-pressed="${i===S.cat}">${ICON[i]} ${c[0]}</button>`).join('');
+  $('left').textContent=`剩餘 ${n} / ${pool().length} 題`;
+  $('card').classList.toggle('up',!!t);
+  $('card').setAttribute('aria-label',t?`${t[2]}（點擊再抽下一張）`:'點擊抽一張交流牌卡');
+  if(t){
+    $('no').textContent=num(t);$('tag').textContent=ICON[t[1]]+' '+CATS[t[1]][1];
+    $('ask').textContent=t[2];$('ask').className=t[2].length>44?'long':'';
+  }
+  $('pick').textContent=!n?'這組抽完了，重新洗牌':t?'再抽下一張':'抽一張牌';
+  $('copy').disabled=!t;
+}
+function mix(){
+  if(flipping)return;
+  const ids=pool().map(t=>t[0]);
+  S.drawn=S.drawn.filter(i=>!ids.includes(i));S.card=null;
+  save();talk();toast(`「${CATS[S.cat][0]}」已重新洗牌`);
+}
+function pick(){
+  if(flipping)return;
+  const r=rest();
+  if(!r.length)return mix();
+  flipping=true;
+  const go=()=>{
+    const t=r[Math.floor(Math.random()*r.length)];
+    S.card=t[0];S.drawn.push(t[0]);save();talk();
+    setTimeout(()=>flipping=false,500);
+  };
+  if(S.card){$('card').classList.remove('up');setTimeout(go,360)}else go();
+}
+$('cats').onclick=e=>{
+  const b=e.target.closest('button');if(!b||flipping||+b.dataset.c===S.cat)return;
+  S.cat=+b.dataset.c;S.card=null;save();talk();
+  $('cats').children[S.cat].focus({preventScroll:true});
+};
+$('card').onclick=$('pick').onclick=pick;
+$('mix').onclick=mix;
+$('copy').onclick=async()=>{
+  const t=now();if(!t)return;
+  const txt=`【領航里深度交流 ${num(t)}｜${CATS[t[1]][0]}】\n${t[2]}`;
+  let ok=true;
+  try{await navigator.clipboard.writeText(txt)}
+  catch{
+    const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';
+    document.body.append(a);a.select();ok=document.execCommand('copy');a.remove();
+  }
+  toast(ok?'已複製題目，可以貼到 LINE 群組':'複製失敗，請改用截圖');
+};
+talk();
 }
 </script>
 </body>
