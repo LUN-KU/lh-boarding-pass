@@ -84,6 +84,13 @@ footer a{color:var(--blue);display:inline-block;padding:10px}
 #word{margin-top:12px;border-radius:18px;background:var(--blue);color:#fff;text-align:center;padding:22px 16px}
 #word small{display:block;font-size:15px;color:#D6E4F3}
 #word strong{display:block;font:900 46px/1.3 "Noto Serif TC",serif;color:var(--yellow);overflow-wrap:anywhere}
+#rank{margin:22px 0}
+#rank ol{list-style:none;margin:10px 0 0;padding:0}
+#rank li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--deep)}
+#rank li.own{background:var(--yellow);border-radius:10px;font-weight:700}
+#rank b{width:58px;white-space:nowrap}
+#rank strong{margin-left:auto;font:900 26px/1.2 "Noto Serif TC",serif;color:var(--blue);font-variant-numeric:tabular-nums}
+#rank i{width:18px;height:18px;border-radius:50%;border:1px solid #8595A8;flex:none}
 #whol{display:block;margin-top:14px;font-weight:700;color:var(--deep)}
 #whol select{margin-top:8px}
 #teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
@@ -223,6 +230,7 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
     <div id="word" role="status"></div>
     <label id="whol" for="whoami" hidden>名單上找不到這個綽號，請選出你的名字
       <select class="field" id="whoami"></select></label>
+    <div id="rank" hidden></div>
     <div id="teams"></div>
   </section>
   <div class="top" id="bingo"><h2>里民賓果卡</h2><p>每個問題認識一位里民，看誰先連成一條線！<br>找到符合的人，點一下格子，簽上自己的名字。</p></div>
@@ -475,6 +483,11 @@ function crew(){
   const ask=!!(c&&!m);
   if(ask&&$('whol').hidden)$('whoami').innerHTML='<option value="">請選擇</option>'+c.names.map(n=>`<option>${esc(n)}</option>`).join('');
   $('whol').hidden=!ask;
+  $('rank').hidden=!(c&&c.all&&c.score);
+  if(c&&c.all&&c.score)$('rank').innerHTML='<h3>六組排行榜</h3><ol>'+c.score.map((p,i)=>({p,g:i+1})).sort((a,b)=>b.p-a.p||a.g-b.g).map(x=>{
+    const t=c.all.find(y=>y.g===x.g);
+    return `<li class="${m&&m.g===x.g?'own':''}"><b>第 ${c.score.filter(p=>p>x.p).length+1} 名</b><i style="background:${t&&BAND[t.c]||'#fff'}"></i><span>第 ${x.g} 組${m&&m.g===x.g?'（你的組）':''}</span><strong>${x.p}</strong></li>`;
+  }).join('')+'</ol>';
   const g=c&&c.all?[...new Set(c.all.map(x=>x.g))].sort((a,b)=>(b===(m&&m.g))-(a===(m&&m.g))||a-b):[];
   $('teams').innerHTML=g.map(k=>{
     const t=c.all.filter(x=>x.g===k);
@@ -506,10 +519,9 @@ if(API){
   const slow=25000+Math.random()*10000,quick=4000+Math.random()*5000;
   setInterval(()=>{
     const c=S.crew,t=Date.now()+skew,due=x=>x&&x.at!==null&&t>=x.at,wait=Date.now()-last;
-    if(c&&c.all)return;
-    if(wait>slow||wait>quick&&(!c||due(c.team)||due(c.word)&&c.me&&!c.me.w))meet();
+    if(wait>slow||wait>quick&&(!c||due(c.team)&&!c.all||due(c.rank)&&c.all&&!c.score||due(c.word)&&c.me&&!c.me.w))meet();
   },1000);
-  document.addEventListener('visibilitychange',()=>{if(!(S.crew&&S.crew.all)&&Date.now()-last>5000)meet()});
+  document.addEventListener('visibilitychange',()=>{if(Date.now()-last>5000)meet()});
 }
 
 const CATS=[['全部隨機'],['輕鬆破冰','輕鬆破冰・反差日常'],['回顧成長','2026 回顧・成長突破'],['人際感情','人際・感情與曖昧'],['職場金錢','職場・金錢與選擇'],['深夜哲學','腦洞大開・深夜哲學']];
