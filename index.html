@@ -23,12 +23,12 @@ button{cursor:pointer;touch-action:manipulation}
 .soft{min-height:44px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--blue);font-weight:500;padding:0 18px}
 .field{width:100%;min-height:50px;border:1.5px solid #B9C7D8;border-radius:12px;background:#fff;color:var(--deep);font-size:18px;padding:0 14px}
 
-#hero{position:relative;min-height:100vh;min-height:100svh;background:var(--blue);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:190px;padding:28px 20px 30px;text-align:center}
-#hero>svg{position:absolute;inset:0;width:100%;height:100%}
+#hero{position:relative;min-height:100vh;min-height:100svh;background:var(--blue);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:28px 20px 30px;text-align:center}
+#hero>svg{flex:1 1 200px;min-height:200px;width:calc(100% + 40px);margin:12px -20px 0;overflow:visible}
 #hero>div,#hero>form{position:relative}
 #hero img{width:104px;height:104px;border-radius:50%;display:block;margin:0 auto 14px}
 #hero h1{color:#fff;font-size:clamp(40px,11.5vw,60px)}
-#hero p{color:var(--yellow);font-weight:500;font-size:17px;margin-top:12px}
+#hero p{color:var(--yellow);font-weight:500;font-size:clamp(17px,2vw,22px);margin-top:12px}
 #hero p span{display:inline-block}
 #hero form{width:100%;max-width:440px;background:var(--cream);border-radius:18px;padding:20px;text-align:left}
 #hero label{display:block;font-weight:700;color:var(--deep);margin-bottom:10px}
@@ -91,18 +91,18 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
 .bit{position:fixed;z-index:9;top:-20px;width:9px;height:15px;pointer-events:none;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(700deg)}}
 @media(min-width:640px){.top{display:flex;justify-content:space-between;align-items:end;gap:24px}.top h2{white-space:nowrap}#grid{gap:6px}.rule{padding:28px 30px}}
+@media(max-height:600px) and (min-width:600px){#hero{padding:14px 20px 16px}#hero img{width:60px;height:60px;margin-bottom:6px}#hero h1{font-size:36px}#hero p{margin-top:4px}#hero>svg{flex-basis:130px;min-height:130px;margin-top:6px}#hero form{padding:14px 18px}}
 @media(prefers-reduced-motion:reduce){.bit{display:none}}
 </style>
 </head>
 <body>
 
 <section id="hero">
-<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<div><img src="logo.jpg" alt="領航里 LOGO"><h1>領航里登船證</h1><p><span>這班船不賣單程票，</span><span>2027 繼續一起出發</span></p></div>
+<svg viewBox="0 296 400 286" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D72B8"/><stop offset="1" stop-color="#17569A"/></linearGradient></defs>
   <circle cx="200" cy="452" r="150" fill="#F6E8A8"/>
-  <g fill="none" stroke="#F6E8A8" stroke-width="1.5" opacity=".55"><circle cx="200" cy="452" r="172"/><path d="M8 452a192 192 0 0 1 192-192"/></g>
-  <circle cx="200" cy="260" r="6" fill="#F6E8A8"/>
-  <g fill="#fff"><path d="M46 300q3 17 17 20-14 3-17 20-3-17-17-20 14-3 17-20z"/><path d="M362 268q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14z"/><path d="M352 60q2 10 10 12-8 2-10 12-2-10-10-12 8-2 10-12z"/><path d="M34 120q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8z"/></g>
+  <g fill="#fff"><path transform="translate(28 350) scale(0.7)" d="M0-20q3 17 17 20-14 3-17 20-3-17-17-20 14-3 17-20z"/><path transform="translate(374 330) scale(0.5)" d="M0-20q3 17 17 20-14 3-17 20-3-17-17-20 14-3 17-20z"/><path transform="translate(-110 420) scale(0.6)" d="M0-20q3 17 17 20-14 3-17 20-3-17-17-20 14-3 17-20z"/><path transform="translate(520 400) scale(0.7)" d="M0-20q3 17 17 20-14 3-17 20-3-17-17-20 14-3 17-20z"/></g>
   <g>
     <path d="M214 392h26l6-38h-26z" fill="#17569A"/><path d="M219 364h26l2-10h-26z" fill="#fff"/>
     <path d="M168 392h26l6-38h-26z" fill="#17569A"/><path d="M173 364h26l2-10h-26z" fill="#fff"/>
@@ -116,11 +116,10 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
     <path d="M70 444V402M340 444v-46" stroke="#123A6B" stroke-width="2.5"/><path d="M340 398l22 7-22 8z" fill="#fff"/>
     <path d="M70 402Q120 398 128 392M284 392q30 10 56 6" fill="none" stroke="#123A6B" stroke-width="1.2"/>
   </g>
-  <path d="M-200 520q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V900H-200z" fill="url(#sea)"/>
-  <path d="M-220 556q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V900H-220z" fill="#1B5FA8"/>
-  <path d="M-210 600q35-18 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0V900H-210z" fill="#17569A"/>
+  <path d="M-2200 520q25-16 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V4000H-2200z" fill="url(#sea)"/>
+  <path d="M-2220 556q30-16 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V4000H-2220z" fill="#1B5FA8"/>
+  <path d="M-2230 600q35-18 70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0t70 0V4000H-2230z" fill="#17569A"/>
 </svg>
-<div><img src="logo.jpg" alt="領航里 LOGO"><h1>領航里登船證</h1><p><span>這班船不賣單程票，</span><span>2027 繼續一起出發</span></p></div>
 <form id="board">
   <label for="me">里民哩齁，今天可以怎麼稱呼你?</label>
   <div class="row"><input class="field" id="me" maxlength="12" required autocomplete="nickname" placeholder="輸入你的名字"><button class="main">登船</button></div>
