@@ -253,7 +253,7 @@ function draw(){
   const won=made(),lit=new Set(won.flat()),n=Object.keys(S.signs).length;
   $('grid').innerHTML=Q.map((q,i)=>{
     const s=S.signs[i],free=i===12;
-    return `<button class="cell${free?' free':''}${s?' on':''}${lit.has(i)?' line':''}" data-i="${i}" aria-label="第 ${i+1} 格，${free?'中間自由格，':''}${esc(q)}，${s?'已簽名':'未簽名'}"><i>${i+1}</i><span class="t">${free?'<b>★</b><b>中間自由格</b>':''}${esc(q).replace('@領航里','<span style="white-space:nowrap">@領航里</span>')}</span>${s?`<span class="sig">${mark(s,true)}</span>`:''}</button>`;
+    return `<button class="cell${free?' free':''}${s?' on':''}${lit.has(i)?' line':''}" data-i="${i}" aria-label="第 ${i+1} 格，${esc(q)}，${s?'已簽名':'未簽名'}"><i>${i+1}</i><span class="t">${free?'<b>★</b>':''}${esc(q).replace('@領航里','<span style="white-space:nowrap">@領航里</span>')}</span>${s?`<span class="sig">${mark(s,true)}</span>`:''}</button>`;
   }).join('');
   $('count').textContent=n;
   $('lines').textContent=`${won.length} 條連線`;
@@ -283,7 +283,7 @@ function open(i){
   cur=i;strokes=[];$('typed').value='';
   const s=S.signs[i];
   $('q').textContent=Q[i];
-  $('hint').textContent=i===12?'★ 中間自由格 ★ 交換完綽號，請對方簽上名字。':'把手機交給對方，請對方簽上名字。';
+  $('hint').textContent=i===12?'交換完綽號，請對方簽上名字。':'把手機交給對方，請對方簽上名字。';
   $('write').hidden=!!s;$('view').hidden=!s;$('ok').hidden=!!s;$('erase').hidden=!s||!!S.redeemed;
   if(s)$('seen').innerHTML=mark(s);
   setMode(false);
