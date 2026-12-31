@@ -37,7 +37,7 @@ button{cursor:pointer;touch-action:manipulation}
 .row .main{flex:none}
 
 .wrap{max-width:760px;margin:auto;padding:14px 6px 40px}
-.jump{display:flex;gap:8px;padding:12px 8px 0}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:12px 8px 0}
 .jump a{flex:1;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;text-decoration:none}
 .pass{display:flex;background:var(--blue);color:#fff;border-radius:18px;margin:0 8px;position:relative}
 .pass>div{padding:16px 18px}
@@ -80,6 +80,22 @@ button{cursor:pointer;touch-action:manipulation}
 footer{text-align:center;padding:18px 16px 28px;font-size:14px}
 footer a{color:var(--blue);display:inline-block;padding:10px}
 
+#crew{scroll-margin-top:12px;margin:22px 8px 30px}
+#word{margin-top:12px;border-radius:18px;background:var(--blue);color:#fff;text-align:center;padding:22px 16px}
+#word small{display:block;font-size:15px;color:#D6E4F3}
+#word strong{display:block;font:900 46px/1.3 "Noto Serif TC",serif;color:var(--yellow);overflow-wrap:anywhere}
+#whol{display:block;margin-top:14px;font-weight:700;color:var(--deep)}
+#whol select{margin-top:8px}
+#teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+#teams:not(:empty){margin-top:12px}
+#teams div{border:1px solid #CBD6E2;border-radius:14px;background:#fff;padding:14px 16px}
+#teams .own{border:2px solid var(--blue);background:var(--yellow)}
+#teams h3{font-size:19px;display:flex;align-items:center;gap:8px}
+#teams i{width:18px;height:18px;border-radius:50%;border:1px solid #8595A8;flex:none}
+#teams ul{list-style:none;margin:8px 0 0;padding:0}
+#teams li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:var(--deep)}
+#teams li span{text-align:right}
+#teams .me{font-weight:700}
 #deck{background:#fff;border-top:1px solid var(--line);padding:32px 16px 40px}
 #deck>*{max-width:560px;margin-inline:auto}
 #deck h2{font-size:34px}
@@ -201,7 +217,14 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
     <div class="who"><img src="logo.jpg" alt="領航里 LOGO"><div><small>領航里登船證</small><strong id="who"></strong><button id="rename">修改名字</button></div></div>
     <div class="stub"><small>已簽名</small><strong id="count">0</strong><small>共 25 格</small></div>
   </header>
-  <nav class="jump"><a href="#bingo">里民賓果卡</a><a href="#deck" id="todeck">甲板時段</a><a href="#talk">抽牌機</a></nav>
+  <nav class="jump"><a href="#crew">分組名單</a><a href="#bingo">里民賓果卡</a><a href="#deck" id="todeck">甲板時段</a><a href="#talk">抽牌機</a></nav>
+  <section id="crew">
+    <h2 id="crewh">今晚的名詞</h2>
+    <div id="word" role="status"></div>
+    <label id="whol" for="whoami" hidden>名單上找不到這個綽號，請選出你的名字
+      <select class="field" id="whoami"></select></label>
+    <div id="teams"></div>
+  </section>
   <div class="top" id="bingo"><h2>里民賓果卡</h2><p>每個問題認識一位里民，看誰先連成一條線！<br>找到符合的人，點一下格子，簽上自己的名字。</p></div>
   <div id="grid"></div>
   <div class="score"><strong id="lines"></strong><small id="saved">進度會自動保存在這支手機</small></div>
@@ -345,7 +368,8 @@ function open(i){
 $('board').onsubmit=e=>{
   e.preventDefault();
   const n=$('me').value.trim();if(!n)return;
-  S.name=n;$('me').blur();save();draw();deck();scrollTo(0,0);
+  S.crew=null;S.pick='';
+  S.name=n;$('me').blur();save();draw();deck();crew();meet();scrollTo(0,0);
 };
 $('rename').onclick=()=>{$('me').value=S.name;$('hero').hidden=false;$('game').hidden=true;scrollTo(0,0);$('me').focus()};
 $('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)open(+c.dataset.i)};
@@ -435,6 +459,57 @@ if(API){
   eye.observe($('deck'));
   setInterval(()=>near&&sync(),15000);
   document.addEventListener('visibilitychange',()=>near&&sync());
+}
+
+const BAND={橘色:'#F28C28',黃色:'#F5D327',粉紅:'#F48FB1',藍色:'#2F7FD6',綠色:'#3FA35B',白色:'#FFFFFF'};
+let meeting=false,last=0,skew=0;
+function crew(){
+  const c=S.crew,m=c&&c.me,soon=t=>t&&t.label?`${t.label} 公布`:'公布時間請聽主辦人宣布';
+  $('crew').hidden=!API;
+  $('crewh').textContent=c&&c.all?'分組名單':'今晚的名詞';
+  $('word').innerHTML=!c?'<small>正在讀取名單…</small>'
+    :m&&m.g?`<small>${esc(m.n)}，你的名詞是「${esc(m.w)}」</small><strong>第 ${+m.g} 組</strong><small>${esc(m.c)}手環</small>`
+    :m&&m.w?`<small>${esc(m.n)}，你的名詞是</small><strong>${esc(m.w)}</strong><small>分組名單：${soon(c.team)}</small>`
+    :m?`<small>${esc(m.n)}，你的名詞</small><strong>？</strong><small>${soon(c.word)}</small>`
+    :`<small>${c.all?'分組名單已公布':'先選出你的名字，才能收到名詞'}</small>`;
+  const ask=!!(c&&!m);
+  if(ask&&$('whol').hidden)$('whoami').innerHTML='<option value="">請選擇</option>'+c.names.map(n=>`<option>${esc(n)}</option>`).join('');
+  $('whol').hidden=!ask;
+  const g=c&&c.all?[...new Set(c.all.map(x=>x.g))].sort((a,b)=>(b===(m&&m.g))-(a===(m&&m.g))||a-b):[];
+  $('teams').innerHTML=g.map(k=>{
+    const t=c.all.filter(x=>x.g===k);
+    return `<div class="${m&&m.g===k?'own':''}"><h3><i style="background:${BAND[t[0].c]||'#fff'}"></i>第 ${+k} 組｜${esc(t[0].c)}手環</h3><ul>${t.map(x=>`<li class="${m&&m.n===x.n?'me':''}">${esc(x.n)}<span>${esc(x.w)}</span></li>`).join('')}</ul></div>`;
+  }).join('');
+}
+async function meet(){
+  if(!API||meeting||document.hidden||!S.name)return;
+  meeting=true;last=Date.now();
+  const n=S.pick||S.name,old=S.crew;
+  try{
+    const r=await ask({a:'crew',n});
+    if(r.crew&&n===(S.pick||S.name)){
+      const was=old&&old.me||{},m=r.me||{};
+      skew=r.now-Date.now();S.crew=r;save();
+      if(m.g&&!group){group=m.g;deck()}
+      crew();
+      if(old&&(m.g&&!was.g||m.w&&!was.w)){toast(m.g?'分組名單公布了':'你的名詞公布了');party()}
+    }
+  }catch{if(!S.crew)$('word').innerHTML='<small>名單暫時連不上，稍後會自動重試</small>'}
+  meeting=false;
+  if(n!==(S.pick||S.name))meet();
+}
+$('whoami').onchange=e=>{if(!e.target.value)return;S.pick=e.target.value;S.crew=null;save();crew();meet()};
+if(S.crew&&S.crew.me&&S.crew.me.g){group=S.crew.me.g;deck()}
+crew();
+if(API){
+  setTimeout(meet,Math.random()*800);
+  const slow=25000+Math.random()*10000,quick=4000+Math.random()*5000;
+  setInterval(()=>{
+    const c=S.crew,t=Date.now()+skew,due=x=>x&&x.at!==null&&t>=x.at,wait=Date.now()-last;
+    if(c&&c.all)return;
+    if(wait>slow||wait>quick&&(!c||due(c.team)||due(c.word)&&c.me&&!c.me.w))meet();
+  },1000);
+  document.addEventListener('visibilitychange',()=>{if(!(S.crew&&S.crew.all)&&Date.now()-last>5000)meet()});
 }
 
 const CATS=[['全部隨機'],['輕鬆破冰','輕鬆破冰・反差日常'],['回顧成長','2026 回顧・成長突破'],['人際感情','人際・感情與曖昧'],['職場金錢','職場・金錢與選擇'],['深夜哲學','腦洞大開・深夜哲學']];
