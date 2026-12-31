@@ -80,19 +80,6 @@ button{cursor:pointer;touch-action:manipulation}
 footer{text-align:center;padding:18px 16px 28px;font-size:14px}
 footer a{color:var(--blue);display:inline-block;padding:10px}
 
-#quiz{margin:22px 8px 0;border:2px solid var(--blue);border-radius:18px;background:#fff;padding:18px 16px}
-#quiz h2{font-size:24px}
-#quiz h3{font-size:21px;line-height:1.45;margin:6px 0 14px}
-#quiz .no{margin-top:12px;font-weight:700;color:var(--blue)}
-#quiz .opt{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;margin-top:8px;padding:8px 14px;border:2px solid #CBD6E2;border-radius:14px;background:#fff;color:var(--deep);font-weight:500;font-size:17px;text-align:left}
-#quiz .opt b{font-size:20px;color:var(--blue)}
-#quiz .opt[aria-pressed=true]{background:var(--yellow);border-color:var(--blue)}
-#quiz .opt:disabled{cursor:default}
-#quiz .opt.right{background:#DDEFD6;border-color:#3B7D3A}
-#quiz .opt span{flex:1}
-#quiz .main{width:100%;margin-top:14px}
-#quiz .st{margin-top:12px}
-#qbad{color:#B3372B;font-weight:700}
 #join{padding:36px 16px 44px;text-align:center}
 #join>*{max-width:560px;margin-inline:auto}
 #join img{width:84px;height:84px;border-radius:50%;display:block;margin-bottom:10px}
@@ -253,11 +240,6 @@ dialog h3{font-size:23px;line-height:1.4;margin-bottom:8px}
     <div class="stub"><small>已簽名</small><strong id="count">0</strong><small>共 25 格</small></div>
   </header>
   <nav class="jump"><a href="#crew">分組名單</a><a href="#bingo">里民賓果卡</a><a href="#deck" id="todeck">甲板時段</a><a href="#talk">抽牌機</a></nav>
-  <section id="quiz" hidden>
-    <h2>跨年冷知識搶答</h2>
-    <div id="qa"></div>
-    <p id="qbad" role="alert"></p>
-  </section>
   <section id="crew">
     <h2 id="crewh">今晚的名詞</h2>
     <div id="word" role="status"></div>
@@ -427,7 +409,7 @@ function open(i){
 $('board').onsubmit=e=>{
   e.preventDefault();
   const n=$('me').value.trim();if(!n)return;
-  S.crew=null;S.pick='';Z=null;quiz();
+  S.crew=null;S.pick='';
   S.name=n;$('me').blur();save();draw();deck();crew();meet();scrollTo(0,0);
 };
 $('rename').onclick=()=>{$('me').value=S.name;$('hero').hidden=false;$('game').hidden=true;scrollTo(0,0);$('me').focus()};
@@ -521,47 +503,7 @@ if(API){
 }
 
 const BAND={橘色:'#F28C28',黃色:'#F5D327',粉紅:'#F48FB1',藍色:'#2F7FD6',綠色:'#3FA35B',白色:'#FFFFFF'};
-let meeting=false,last=0,skew=0,Z=null,choice='',sending=false,asked=0,beat=0;
-function quiz(){
-  const m=S.crew&&S.crew.me,q=Z&&Z.q;
-  $('quiz').hidden=!(Z&&m&&m.g);
-  if($('quiz').hidden)return;
-  const wait=q&&q.on&&Z.mine&&!q.pick,got=q&&!q.on&&q.pick===q.ans;
-  const rep=Z.mine?'你是這組的代表，由你的手機作答':Z.rep?`第 ${+m.g} 組代表：${esc(Z.rep)}`:`第 ${+m.g} 組還沒有代表`;
-  $('qa').innerHTML=`<p>${rep}</p>`+(Z.rep?'':`<button class="main" id="claim" ${sending?'disabled':''}>我來當代表</button>`)+(!q?'<p class="st">準備好了，等主持人出題。</p>'
-    :`<p class="no">第 ${+q.no} 題</p><h3>${esc(q.text)}</h3>`+q.opts.map((t,i)=>{const k='ABCD'[i];return `<button class="opt${!q.on&&k===q.ans?' right':''}" data-k="${k}" aria-pressed="${(q.pick||choice)===k}" ${wait&&!sending?'':'disabled'}><b>${k}</b><span>${esc(t)}</span>${!q.on&&k===q.ans?'正確答案':''}</button>`}).join('')
-    +(wait?`<button class="main" id="send" ${choice&&!sending?'':'disabled'}>${sending?'送出中…':'送出答案（不能改）'}</button>`:'')
-    +`<p class="st">${q.on?(q.pick?`已送出 ${esc(q.pick)}，等主持人公布。`:Z.mine?'跟組員討論後選一個答案。':'跟代表討論，由代表送出。')+`已作答 ${q.done.length} / 6 組`:(got?'答對了，你們這組 +2 分！':q.pick?`你們選了 ${esc(q.pick)}，這題沒有得分。`:'你們這題沒有作答。')+(q.note?'<br>'+esc(q.note):'')}</p>`);
-}
-function setQuiz(z){
-  const a=Z&&Z.q,b=z&&z.q;
-  if((a&&a.no)!==(b&&b.no)){choice='';$('qbad').textContent=''}
-  const key=x=>x?x.no+(x.on?'o':'c'):'';
-  if(b&&key(a)!==key(b)&&(Z||b.on)){if(b.on)toast(`第 ${b.no} 題開始`);else{$('qbad').textContent='';if(b.pick===b.ans)party()}}
-  if(JSON.stringify(z)!==JSON.stringify(Z)){Z=z;quiz()}
-}
-async function poll(){
-  const m=S.crew&&S.crew.me;
-  if(beat||sending||document.hidden||!Z||!m||!m.g)return;
-  beat=1;asked=Date.now();
-  try{const r=await ask({a:'quiz',g:m.g});if('quiz' in r&&!sending)setQuiz(r.quiz)}catch{}
-  beat=0;
-}
-async function play(o){
-  if(sending)return;
-  sending=true;$('qbad').textContent='';quiz();
-  let r;
-  try{r=await ask({n:S.crew.me.n,...o})}catch{r={error:'網路不穩，請再按一次'}}
-  sending=false;asked=Date.now();
-  if('quiz' in r)setQuiz(r.quiz);
-  $('qbad').textContent=r.ok?'':r.error||'沒有成功，請再按一次';quiz();
-}
-$('qa').onclick=e=>{
-  const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.id==='claim')play({a:'claim'});
-  else if(b.id==='send')play({a:'pick',no:Z.q.no,x:choice});
-  else{choice=b.dataset.k;quiz()}
-};
+let meeting=false,last=0,skew=0;
 function crew(){
   const c=S.crew,m=c&&c.me,soon=t=>t&&t.label?`${t.label} 公布`:'公布時間請聽主辦人宣布';
   $('crew').hidden=!API;
@@ -593,7 +535,7 @@ async function meet(){
     const r=await ask({a:'crew',n});
     if(r.crew&&n===(S.pick||S.name)){
       const was=old&&old.me||{},m=r.me||{};
-      skew=r.now-Date.now();const z=r.quiz||null;delete r.quiz;S.crew=r;save();if(!sending&&!beat)setQuiz(z);quiz();
+      skew=r.now-Date.now();S.crew=r;save();
       if(m.g&&!group){group=m.g;deck()}
       crew();
       if(old&&(m.g&&!was.g||m.w&&!was.w)){toast(m.g?'分組名單公布了':'你的名詞公布了');party()}
@@ -609,7 +551,6 @@ if(API){
   setTimeout(meet,Math.random()*800);
   const slow=25000+Math.random()*10000,quick=4000+Math.random()*5000;
   setInterval(()=>{
-    if(Z&&Date.now()-asked>(Z.mine?4000:9000)+Math.random()*1000)poll();
     const c=S.crew,t=Date.now()+skew,due=x=>x&&x.at!==null&&t>=x.at,wait=Date.now()-last;
     if(wait>slow||wait>quick&&(!c||due(c.team)&&!c.all||due(c.rank)&&c.all&&!c.score||due(c.word)&&c.me&&!c.me.w))meet();
   },1000);
